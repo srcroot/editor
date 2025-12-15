@@ -1,0 +1,18 @@
+import { defineConfig } from 'tsup';
+
+export default defineConfig({
+    entry: ['src/index.ts'],
+    format: ['cjs', 'esm'],
+    dts: true,
+    splitting: false,
+    sourcemap: true,
+    clean: true,
+    treeshake: true,
+    external: [
+        'react', 'react-dom',
+        'slate', 'slate-react', 'slate-history',
+        'slate-hyperscript',
+        'mammoth', 'docx', 'marked', 'escape-html',
+        'lucide-react', 'classnames', 'is-hotkey'
+    ],
+});

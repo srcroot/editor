@@ -1,0 +1,316 @@
+@import "tailwindcss";
+
+/* Srcroot Editor - Standalone CSS */
+
+/* ========================================
+   CSS Custom Properties (Variables)
+   ======================================== */
+:root {
+    /* Colors */
+    --srcroot-primary: #6366f1;
+    --srcroot-primary-light: #818cf8;
+    --srcroot-primary-lighter: #a5b4fc;
+    --srcroot-primary-dark: #4f46e5;
+
+    --srcroot-bg: #ffffff;
+    --srcroot-text: #111827;
+    --srcroot-text-muted: #6b7280;
+    --srcroot-border: #e5e7eb;
+    --srcroot-border-focus: #d1d5db;
+
+    --srcroot-toolbar-bg: rgba(255, 255, 255, 0.9);
+    --srcroot-toolbar-border: rgba(229, 231, 235, 0.8);
+
+    --srcroot-button-bg: transparent;
+    --srcroot-button-hover-bg: #f1f5f9;
+    --srcroot-button-active-bg: #eef2ff;
+    --srcroot-button-active-text: #6366f1;
+    --srcroot-button-active-border: rgba(99, 102, 241, 0.1);
+
+    /* Spacing */
+    --srcroot-spacing-xs: 0.25rem;
+    --srcroot-spacing-sm: 0.5rem;
+    --srcroot-spacing-md: 0.75rem;
+    --srcroot-spacing-lg: 1rem;
+    --srcroot-spacing-xl: 1.5rem;
+
+    /* Border Radius */
+    --srcroot-radius-sm: 0.375rem;
+    --srcroot-radius-md: 0.5rem;
+    --srcroot-radius-lg: 0.75rem;
+
+    /* Shadows */
+    --srcroot-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --srcroot-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --srcroot-shadow-focus: 0 0 0 4px rgba(99, 102, 241, 0.1);
+
+    /* Transitions */
+    --srcroot-transition: all 0.2s ease-in-out;
+}
+
+/* ========================================
+   Editor Container
+   ======================================== */
+.srcroot-editor {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    border: 1px solid var(--srcroot-border);
+    border-radius: var(--srcroot-radius-lg);
+    background-color: var(--srcroot-bg);
+    color: var(--srcroot-text);
+    box-shadow: var(--srcroot-shadow-sm);
+    transition: var(--srcroot-transition);
+}
+
+.srcroot-editor:focus-within {
+    border-color: var(--srcroot-primary);
+    box-shadow: var(--srcroot-shadow-focus);
+}
+
+/* ========================================
+   Toolbar
+   ======================================== */
+.srcroot-toolbar {
+    display: flex;
+    align-items: center;
+    gap: var(--srcroot-spacing-xs);
+    padding: var(--srcroot-spacing-sm);
+    border-bottom: 1px solid var(--srcroot-toolbar-border);
+    background-color: var(--srcroot-toolbar-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    /* overflow-x: auto;  -- Removed to allow dropdowns to float out */
+    /* scrollbar-width: none; -- Removed */
+    flex-wrap: wrap;
+    /* Allow wrapping on small screens */
+    overflow: visible;
+    /* Essential for dropdowns */
+    border-top-left-radius: var(--srcroot-radius-lg);
+    border-top-right-radius: var(--srcroot-radius-lg);
+    /* Firefox */
+}
+
+
+
+.srcroot-toolbar__group {
+    display: flex;
+    align-items: center;
+    gap: var(--srcroot-spacing-xs);
+}
+
+.srcroot-toolbar__divider {
+    width: 1px;
+    height: 1.5rem;
+    background-color: var(--srcroot-border);
+    margin: 0 var(--srcroot-spacing-sm);
+}
+
+/* ========================================
+   Toolbar Button
+   ======================================== */
+.srcroot-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--srcroot-spacing-sm);
+    background-color: var(--srcroot-button-bg);
+    color: var(--srcroot-text-muted);
+    border: none;
+    border-radius: var(--srcroot-radius-md);
+    cursor: pointer;
+    transition: var(--srcroot-transition);
+    font-size: 0.875rem;
+    line-height: 1;
+}
+
+.srcroot-btn:hover {
+    background-color: var(--srcroot-button-hover-bg);
+    color: var(--srcroot-text);
+}
+
+.srcroot-btn:active {
+    transform: scale(0.95);
+}
+
+.srcroot-btn--active {
+    background-color: var(--srcroot-button-active-bg);
+    color: var(--srcroot-button-active-text);
+    box-shadow: 0 0 0 1px var(--srcroot-button-active-border);
+}
+
+/* ========================================
+   Editor Content Area
+   ======================================== */
+.srcroot-editor__content {
+    flex: 1;
+    overflow: auto;
+    padding: var(--srcroot-spacing-lg);
+    padding-left: 4.5rem;
+    /* Space for drag handles */
+    min-height: 300px;
+}
+
+.srcroot-editable {
+    outline: none;
+    max-width: none;
+    font-size: 0.875rem;
+    line-height: 1.75;
+    caret-color: var(--srcroot-primary);
+}
+
+.srcroot-editable * {
+    caret-color: inherit;
+}
+
+/* Placeholder */
+.srcroot-editable[data-slate-placeholder]:empty::before {
+    content: attr(data-slate-placeholder);
+    color: var(--srcroot-text-muted);
+    opacity: 0.5;
+    pointer-events: none;
+    position: absolute;
+}
+
+/* ========================================
+   Typography Elements
+   ======================================== */
+.srcroot-editable h1,
+.srcroot-editable h2,
+.srcroot-editable h3,
+.srcroot-editable h4,
+.srcroot-editable h5,
+.srcroot-editable h6 {
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 1.5rem 0 0.5rem 0;
+}
+
+.srcroot-editable h1 {
+    font-size: 2rem;
+}
+
+.srcroot-editable h2 {
+    font-size: 1.5rem;
+}
+
+.srcroot-editable h3 {
+    font-size: 1.25rem;
+}
+
+.srcroot-editable p {
+    margin: 0.5rem 0;
+}
+
+.srcroot-editable ul {
+    list-style-type: disc;
+    margin: 0.5rem 0;
+    padding-left: 1.5rem;
+}
+
+.srcroot-editable ol {
+    list-style-type: decimal;
+    margin: 0.5rem 0;
+    padding-left: 1.5rem;
+}
+
+.srcroot-editable li {
+    margin: 0.25rem 0;
+}
+
+.srcroot-editable a {
+    color: var(--srcroot-primary);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.srcroot-editable a:hover {
+    color: var(--srcroot-primary-dark);
+}
+
+.srcroot-editable img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.srcroot-editable code {
+    background-color: #f3f4f6;
+    padding: 0.125rem 0.25rem;
+    border-radius: 0.25rem;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.875em;
+}
+
+.srcroot-editable strong {
+    font-weight: 700;
+}
+
+.srcroot-editable em {
+    font-style: italic;
+}
+
+.srcroot-editable u {
+    text-decoration: underline;
+}
+
+.srcroot-editable s {
+    text-decoration: line-through;
+}
+
+/* ========================================
+   Drag & Drop Styles
+   ======================================== */
+.srcroot-drag-handle {
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.srcroot-block-wrapper:hover .srcroot-drag-handle {
+    opacity: 1;
+}
+
+.srcroot-drag-handle:active {
+    cursor: grabbing;
+}
+
+.srcroot-drop-indicator {
+    height: 2px;
+    background-color: var(--srcroot-primary);
+    margin: 0.25rem 0;
+}
+
+/* ========================================
+   Utility Classes
+   ======================================== */
+.srcroot-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+.opacity-100 {
+    opacity: 1 !important;
+}
+
+/* Added styles for Drag and Drop */
+
+/* Added styles for Drag and Drop */
+.srcroot-block-wrapper {
+    position: relative;
+    /* ensure wrapper doesn't collapse */
+    min-height: 1px;
+}
+
+.srcroot-block-wrapper.opacity-50 {
+    opacity: 0.5;
+}

@@ -1,0 +1,77 @@
+{
+  "name": "@srcroot/editor",
+  "version": "0.0.4",
+  "description": "A comprehensive, batteries-included Rich Text Editor for React based on Slate.js",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./dist/index.css": "./dist/index.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "dev": "tsup --watch",
+    "build:css": "tailwindcss -i ./src/index.css -o ./dist/index.css",
+    "build": "tsup && npm run build:css",
+    "lint": "tsc --noEmit",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "react",
+    "slate",
+    "editor",
+    "wysiwyg",
+    "richtext"
+  ],
+  "author": "",
+  "license": "MIT",
+  "peerDependencies": {
+    "react": ">=16.8.0",
+    "react-dom": ">=16.8.0"
+  },
+  "dependencies": {
+    "@types/escape-html": "^1.0.4",
+    "@types/html2canvas": "^1.0.0",
+    "@types/jspdf": "^2.0.0",
+    "classnames": "^2.3.2",
+    "docx": "^9.5.1",
+    "escape-html": "^1.0.3",
+    "html2canvas": "^1.4.1",
+    "is-hotkey": "^0.2.0",
+    "jspdf": "^3.0.4",
+    "lucide-react": "^0.263.1",
+    "mammoth": "^1.11.0",
+    "marked": "^17.0.1",
+    "react-dnd": "^16.0.1",
+    "react-dnd-html5-backend": "^16.0.1",
+    "slate": "^0.94.1",
+    "slate-history": "^0.93.0",
+    "slate-hyperscript": "^0.81.3",
+    "slate-react": "^0.98.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.18",
+    "@tailwindcss/postcss": "^4.1.18",
+    "@types/node": "^20.5.0",
+    "@types/react": "^18.2.20",
+    "@types/react-dom": "^18.2.7",
+    "autoprefixer": "^10.4.22",
+    "jsdom": "^27.3.0",
+    "postcss": "^8.5.6",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "tailwindcss": "^4.1.18",
+    "tsup": "^7.2.0",
+    "typescript": "^5.1.6"
+  }
+}
