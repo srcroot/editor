@@ -12,7 +12,9 @@ export default defineConfig({
         'react', 'react-dom',
         'slate', 'slate-react', 'slate-history',
         'slate-hyperscript',
+        'react-dnd', 'react-dnd-html5-backend',
+        'react-icons',
         'mammoth', 'docx', 'marked', 'escape-html',
-        'lucide-react', 'classnames', 'is-hotkey'
+        'classnames', 'is-hotkey'
     ],
 });

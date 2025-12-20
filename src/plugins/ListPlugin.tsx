@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Editor, Transforms, Element as SlateElement, Range as SlateRange, Point as SlatePoint } from 'slate';
 import { useSlate, useSlateStatic, ReactEditor } from 'slate-react';
-import { CheckSquare, ListPlus, List, ListOrdered } from 'lucide-react';
+import { LuSquareCheck, LuListPlus, LuList, LuListOrdered } from 'react-icons/lu';
 import { SrcrootPlugin } from '../types';
 import { ToolbarButton } from '../components/Toolbar/Button';
 import { ToolbarSelect } from '../components/Toolbar/Select';
@@ -121,21 +121,21 @@ const ToolbarComponent = () => {
     const editor = useSlate();
     return (
         <>
-            <ListStyleDropdown type="unordered" icon={List} title="Bulleted List" />
-            <ListStyleDropdown type="ordered" icon={ListOrdered} title="Numbered List" />
+            <ListStyleDropdown type="unordered" icon={LuList} title="Bulleted List" />
+            <ListStyleDropdown type="ordered" icon={LuListOrdered} title="Numbered List" />
             <ToolbarButton
                 active={isBlockActive(editor, 'check-list-item')}
                 onMouseDown={(e) => { e.preventDefault(); toggleBlock(editor, 'check-list-item'); }}
                 title="To-do List"
             >
-                <CheckSquare size={18} />
+                <LuSquareCheck size={18} />
             </ToolbarButton>
             <ToolbarButton
                 active={isBlockActive(editor, 'toggle-list')}
                 onMouseDown={(e) => { e.preventDefault(); insertToggleList(editor); }}
                 title="Toggle List"
             >
-                <ListPlus size={18} />
+                <LuListPlus size={18} />
             </ToolbarButton>
         </>
     );

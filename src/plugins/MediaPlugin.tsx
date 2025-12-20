@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { useSlate, useFocused, useSelected } from 'slate-react';
-import { Image as ImageIcon, Link as LinkIcon, Film, FileUp } from 'lucide-react';
+import { LuImage as ImageIcon, LuLink as LinkIcon, LuFilm, LuFileUp } from 'react-icons/lu';
 import { SrcrootPlugin } from '../types';
 import { Transforms } from 'slate';
 import { ImageElement as ImageElementType, VideoElement as VideoElementType, ParagraphElement } from '../types/slate.d';
@@ -44,12 +44,12 @@ const ToolbarComponent = () => {
     };
 
     const imageOptions = [
-        { label: 'Upload Image', value: 'upload', icon: FileUp },
+        { label: 'Upload Image', value: 'upload', icon: LuFileUp },
         { label: 'Image URL', value: 'url', icon: LinkIcon }
     ];
 
     const videoOptions = [
-        { label: 'Upload Video', value: 'upload', icon: FileUp },
+        { label: 'Upload Video', value: 'upload', icon: LuFileUp },
         { label: 'Video URL', value: 'url', icon: LinkIcon }
     ];
 
@@ -69,7 +69,7 @@ const ToolbarComponent = () => {
                 value=""
                 options={videoOptions}
                 onSelect={(val) => handleAction(val, 'video')}
-                icon={Film}
+                icon={LuFilm}
                 placeholder="Video"
                 showArrow={true}
             />

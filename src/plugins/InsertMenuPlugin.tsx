@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import ReactDOM from 'react-dom';
 import { Editor, Transforms, Element as SlateElement } from 'slate';
 import { useSlate, ReactEditor } from 'slate-react';
-import { Plus, Type, Heading1, Heading2, Heading3, List, ListOrdered, CheckSquare, ListPlus, Table, Columns, Minus, QrCode, Quote, ChevronDown } from 'lucide-react';
+import { LuPlus, LuType, LuHeading1, LuHeading2, LuHeading3, LuList, LuListOrdered, LuSquareCheck, LuListPlus, LuTable, LuColumns3, LuMinus, LuQrCode, LuQuote, LuChevronDown } from 'react-icons/lu';
 import { SrcrootPlugin } from '../types';
 import { ToolbarButton } from '../components/Toolbar/Button';
 import { toggleBlock, insertBlock } from '../utils/blocks';
@@ -11,19 +11,19 @@ import { insertToggleList } from './ListPlugin';
 import { insertDivider, insertColumns } from './LayoutPlugin';
 
 const MENU_ITEMS = [
-    { label: 'Text', icon: Type, action: (editor: Editor) => insertBlock(editor, 'paragraph') },
-    { label: 'Heading 1', icon: Heading1, action: (editor: Editor) => insertBlock(editor, 'heading-one') },
-    { label: 'Heading 2', icon: Heading2, action: (editor: Editor) => insertBlock(editor, 'heading-two') },
-    { label: 'Heading 3', icon: Heading3, action: (editor: Editor) => insertBlock(editor, 'heading-three') },
-    { label: 'Bulleted List', icon: List, action: (editor: Editor) => insertBlock(editor, 'bulleted-list') },
-    { label: 'Numbered List', icon: ListOrdered, action: (editor: Editor) => insertBlock(editor, 'numbered-list') },
-    { label: 'To-do List', icon: CheckSquare, action: (editor: Editor) => insertBlock(editor, 'check-list-item') },
-    { label: 'Toggle List', icon: ListPlus, action: (editor: Editor) => insertToggleList(editor) }, // Keep complex ones for now or update similarly
-    { label: 'Table', icon: Table, action: (editor: Editor) => insertTable(editor) },
-    { label: '3 Columns', icon: Columns, action: (editor: Editor) => insertColumns(editor) },
-    { label: 'Divider', icon: Minus, action: (editor: Editor) => insertDivider(editor) },
-    { label: 'Quote', icon: Quote, action: (editor: Editor) => insertBlock(editor, 'quote') },
-    { label: 'Code', icon: QrCode, action: (editor: Editor) => insertBlock(editor, 'code') },
+    { label: 'Text', icon: LuType, action: (editor: Editor) => insertBlock(editor, 'paragraph') },
+    { label: 'Heading 1', icon: LuHeading1, action: (editor: Editor) => insertBlock(editor, 'heading-one') },
+    { label: 'Heading 2', icon: LuHeading2, action: (editor: Editor) => insertBlock(editor, 'heading-two') },
+    { label: 'Heading 3', icon: LuHeading3, action: (editor: Editor) => insertBlock(editor, 'heading-three') },
+    { label: 'Bulleted List', icon: LuList, action: (editor: Editor) => insertBlock(editor, 'bulleted-list') },
+    { label: 'Numbered List', icon: LuListOrdered, action: (editor: Editor) => insertBlock(editor, 'numbered-list') },
+    { label: 'To-do List', icon: LuSquareCheck, action: (editor: Editor) => insertBlock(editor, 'check-list-item') },
+    { label: 'Toggle List', icon: LuListPlus, action: (editor: Editor) => insertToggleList(editor) }, // Keep complex ones for now or update similarly
+    { label: 'Table', icon: LuTable, action: (editor: Editor) => insertTable(editor) },
+    { label: '3 Columns', icon: LuColumns3, action: (editor: Editor) => insertColumns(editor) },
+    { label: 'Divider', icon: LuMinus, action: (editor: Editor) => insertDivider(editor) },
+    { label: 'Quote', icon: LuQuote, action: (editor: Editor) => insertBlock(editor, 'quote') },
+    { label: 'Code', icon: LuQrCode, action: (editor: Editor) => insertBlock(editor, 'code') },
 ];
 
 const ToolbarComponent = () => {
@@ -62,8 +62,8 @@ const ToolbarComponent = () => {
                 }}
                 title="Insert Block"
             >
-                <Plus size={18} />
-                <ChevronDown size={18} />
+                <LuPlus size={18} />
+                <LuChevronDown size={18} />
             </ToolbarButton>
 
             {isOpen && ReactDOM.createPortal(

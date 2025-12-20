@@ -1,7 +1,7 @@
 import React from 'react';
 import { useSlate, ReactEditor } from 'slate-react';
 import { Transforms, Editor } from 'slate';
-import { Link2, Link2Off } from 'lucide-react';
+import { LuLink2, LuLink2Off } from 'react-icons/lu';
 import { SrcrootPlugin } from '../types';
 import { ToolbarButton } from '../components/Toolbar/Button';
 import { isLinkActive, unwrapLink, wrapLink } from '../utils/links';
@@ -60,7 +60,7 @@ const ToolbarComponent = () => {
                 onMouseDown={handleLink}
                 title={active ? 'Remove Link' : 'Insert Link'}
             >
-                {active ? <Link2Off size={18} /> : <Link2 size={18} />}
+                {active ? <LuLink2Off size={18} /> : <LuLink2 size={18} />}
             </ToolbarButton>
 
             <LinkModal

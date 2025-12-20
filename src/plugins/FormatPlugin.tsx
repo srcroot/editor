@@ -1,7 +1,7 @@
 import React from 'react';
 import { Editor, Transforms, Text } from 'slate';
 import { useSlate } from 'slate-react';
-import { Bold, Italic, Underline, Code, Strikethrough } from 'lucide-react';
+import { LuBold, LuItalic, LuUnderline, LuCode, LuStrikethrough } from 'react-icons/lu';
 import { SrcrootPlugin } from '../types';
 import { ToolbarButton } from '../components/Toolbar/Button';
 import isHotkey from 'is-hotkey';
@@ -33,11 +33,11 @@ const ToolbarComponent = () => {
     const editor = useSlate();
 
     const formats = [
-        { format: 'bold', icon: <Bold size={18} />, title: 'Bold (Msg+B)' },
-        { format: 'italic', icon: <Italic size={18} />, title: 'Italic (Msg+I)' },
-        { format: 'underline', icon: <Underline size={18} />, title: 'Underline (Msg+U)' },
-        { format: 'strikethrough', icon: <Strikethrough size={18} />, title: 'Strikethrough (Msg+S)' },
-        { format: 'code', icon: <Code size={18} />, title: 'Code (Msg+`)' },
+        { format: 'bold', icon: <LuBold size={18} />, title: 'Bold (Msg+B)' },
+        { format: 'italic', icon: <LuItalic size={18} />, title: 'Italic (Msg+I)' },
+        { format: 'underline', icon: <LuUnderline size={18} />, title: 'Underline (Msg+U)' },
+        { format: 'strikethrough', icon: <LuStrikethrough size={18} />, title: 'Strikethrough (Msg+S)' },
+        { format: 'code', icon: <LuCode size={18} />, title: 'Code (Msg+`)' },
     ];
 
     return (

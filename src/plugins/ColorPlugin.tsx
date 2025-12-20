@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import ReactDOM from 'react-dom';
 import { Editor, Transforms } from 'slate';
 import { useSlate } from 'slate-react';
-import { Baseline } from 'lucide-react';
+import { LuBaseline } from 'react-icons/lu';
 import { SrcrootPlugin } from '../types';
 import { ToolbarButton } from '../components/Toolbar/Button';
 import { ColorPicker } from '../components/Toolbar/ColorPicker';
@@ -52,7 +52,7 @@ const ToolbarComponent = () => {
                 }}
                 title="Text Color"
             >
-                <Baseline size={18} style={{ color: currentColor || 'currentColor' }} />
+                <LuBaseline size={18} style={{ color: currentColor || 'currentColor' }} />
             </ToolbarButton>
 
             {isOpen && ReactDOM.createPortal(

@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Editor, Transforms, Element as SlateElement, Range, Point } from 'slate';
 import { useSlate, ReactEditor } from 'slate-react';
-import { Table, Trash, Columns, Check, MoreVertical } from 'lucide-react';
+import { LuTable } from 'react-icons/lu';
 import { SrcrootPlugin } from '../types';
 import { ToolbarButton } from '../components/Toolbar/Button';
 import { TableElement, TableRowElement, TableCellElement } from '../types/slate.d';
@@ -96,7 +96,7 @@ const ToolbarComponent = () => {
                 }}
                 title="Insert Table"
             >
-                <Table size={18} />
+                <LuTable size={18} />
             </ToolbarButton>
 
             {isOpen && (

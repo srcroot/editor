@@ -1,17 +1,17 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Editor, Transforms, Element as SlateElement } from 'slate';
 import { useSlate } from 'slate-react';
-import { AlignLeft, AlignCenter, AlignRight, AlignJustify, ChevronDown, Check } from 'lucide-react';
+import { LuAlignLeft, LuAlignCenter, LuAlignRight, LuAlignJustify, LuChevronDown, LuCheck } from 'react-icons/lu';
 import { SrcrootPlugin } from '../types';
 import { ToolbarSelect } from '../components/Toolbar/Select';
 import { ToolbarButton } from '../components/Toolbar/Button';
 import classNames from 'classnames';
 
 const ALIGN_OPTIONS = [
-    { label: 'Align Left', value: 'left', icon: AlignLeft },
-    { label: 'Align Center', value: 'center', icon: AlignCenter },
-    { label: 'Align Right', value: 'right', icon: AlignRight },
-    { label: 'Justify', value: 'justify', icon: AlignJustify },
+    { label: 'Align Left', value: 'left', icon: LuAlignLeft },
+    { label: 'Align Center', value: 'center', icon: LuAlignCenter },
+    { label: 'Align Right', value: 'right', icon: LuAlignRight },
+    { label: 'Justify', value: 'justify', icon: LuAlignJustify },
 ];
 
 const ToolbarComponent = () => {

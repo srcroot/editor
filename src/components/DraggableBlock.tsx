@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { useDrag, useDrop } from 'react-dnd';
 import { Editor, Transforms, Element as SlateElement, Path } from 'slate';
 import { ReactEditor, useSlateStatic, useReadOnly, useSelected, useFocused } from 'slate-react';
-import { GripVertical } from 'lucide-react';
+import { LuGripVertical } from 'react-icons/lu';
 import classNames from 'classnames';
 
 interface DraggableBlockProps {
@@ -155,7 +155,7 @@ export const DraggableBlock: React.FC<DraggableBlockProps> = ({ element, childre
                     className="p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
                 // Wrapper collects events (so hover works) but is inside contentEditable=false
                 >
-                    <GripVertical size={16} className="text-gray-400" style={{ pointerEvents: 'none' }} />
+                    <LuGripVertical size={16} className="text-gray-400" style={{ pointerEvents: 'none' }} />
                 </div>
             </div>
             {/* Connect preview if needed, or just let default ghost image work */}

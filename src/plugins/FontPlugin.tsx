@@ -1,7 +1,7 @@
 import React from 'react';
 import { Editor, Transforms, Text } from 'slate';
 import { useSlate } from 'slate-react';
-import { Type } from 'lucide-react';
+import { LuType } from 'react-icons/lu';
 import { SrcrootPlugin } from '../types';
 import { ToolbarSelect } from '../components/Toolbar/Select';
 import { NumberInput } from '../components/Toolbar/NumberInput';
@@ -52,7 +52,7 @@ const ToolbarComponent = () => {
                 value={currentFontFamily}
                 options={FONT_FAMILIES}
                 onSelect={(val) => setFontFamily(editor, val)}
-                icon={Type}
+                icon={LuType}
                 placeholder="Font"
                 renderLabel={(opt) => opt?.label || 'Font'}
             />

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Editor, Transforms, Element as SlateElement } from 'slate';
 import { useSlate } from 'slate-react';
-import { ArrowUpDown } from 'lucide-react';
+import { LuArrowUpDown } from 'react-icons/lu';
 import { SrcrootPlugin } from '../types';
 import { ToolbarSelect } from '../components/Toolbar/Select';
 
@@ -40,7 +40,7 @@ const ToolbarComponent = () => {
             value={currentLineHeight}
             options={LINE_HEIGHTS}
             onSelect={handleSpacing}
-            icon={ArrowUpDown}
+            icon={LuArrowUpDown}
             placeholder="Line Height"
             renderLabel={(option) => option?.value.toString() || '1.0'}
         />

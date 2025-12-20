@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import ReactDOM from 'react-dom';
 import { Editor } from 'slate';
 import { useSlate } from 'slate-react';
-import { Highlighter } from 'lucide-react';
+import { LuHighlighter } from 'react-icons/lu';
 import { SrcrootPlugin } from '../types';
 import { ToolbarButton } from '../components/Toolbar/Button';
 import { ColorPicker } from '../components/Toolbar/ColorPicker';
@@ -51,7 +51,7 @@ const ToolbarComponent = () => {
                 }}
                 title="Text Highlight"
             >
-                <Highlighter size={18} style={{
+                <LuHighlighter size={18} style={{
                     color: currentHighlight ? 'white' : 'currentColor',
                     backgroundColor: currentHighlight || 'transparent',
                     borderRadius: '2px'

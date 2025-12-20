@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Minus, Plus } from 'lucide-react';
+import { LuMinus, LuPlus } from 'react-icons/lu';
 import classNames from 'classnames';
 
 interface NumberInputProps {
@@ -71,7 +71,7 @@ export const NumberInput: React.FC<NumberInputProps> = ({
                 className="h-6 w-6 flex items-center justify-center rounded hover:bg-slate-100 text-slate-400 hover:text-indigo-600 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                 disabled={value <= min}
             >
-                <Minus size={12} />
+                <LuMinus size={12} />
             </button>
 
             <input
@@ -92,7 +92,7 @@ export const NumberInput: React.FC<NumberInputProps> = ({
                 className="h-6 w-6 flex items-center justify-center rounded hover:bg-slate-100 text-slate-400 hover:text-indigo-600 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                 disabled={value >= max}
             >
-                <Plus size={12} />
+                <LuPlus size={12} />
             </button>
         </div>
     );

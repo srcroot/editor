@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Editor, Transforms, Text, Element as SlateElement, NodeEntry } from 'slate';
 import { SrcrootPlugin } from '../types';
 import { RenderElementProps, useSlateStatic } from 'slate-react';
-import { Copy, Check } from 'lucide-react';
+import { LuCopy, LuCheck } from 'react-icons/lu';
 
 export const CodePlugin: SrcrootPlugin = {
     name: 'code',
@@ -35,7 +35,7 @@ export const CodePlugin: SrcrootPlugin = {
                             className="flex items-center space-x-1 hover:text-slate-900 transition-colors"
                             title="Copy code"
                         >
-                            {copied ? <Check size={14} className="text-green-600" /> : <Copy size={14} />}
+                            {copied ? <LuCheck size={14} className="text-green-600" /> : <LuCopy size={14} />}
                         </button>
                     </div>
                     <pre className="p-4 overflow-x-auto text-sm font-mono text-slate-800 leading-relaxed bg-[#f3f4f6]">

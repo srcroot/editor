@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import ReactDOM from 'react-dom';
 import classNames from 'classnames';
-import { Link2, X, Type } from 'lucide-react';
+import { LuLink2, LuX, LuType } from 'react-icons/lu';
 
 interface LinkModalProps {
     isOpen: boolean;
@@ -57,7 +57,7 @@ export const LinkModal: React.FC<LinkModalProps> = ({
             >
                 <div>
                     <div className="flex items-center px-4 py-3 group focus-within:bg-slate-50 transition-colors">
-                        <Link2 size={18} className="text-slate-400 mr-3 flex-shrink-0" />
+                        <LuLink2 size={18} className="text-slate-400 mr-3 flex-shrink-0" />
                         <input
                             ref={inputRef}
                             type="text"
@@ -70,7 +70,7 @@ export const LinkModal: React.FC<LinkModalProps> = ({
                     </div>
                     {/* Text Input Row */}
                     <div className="flex items-center px-4 py-3 group focus-within:bg-slate-50 transition-colors">
-                        <Type size={18} className="text-slate-400 mr-3 flex-shrink-0" />
+                        <LuType size={18} className="text-slate-400 mr-3 flex-shrink-0" />
                         <input
                             type="text"
                             value={text}

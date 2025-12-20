@@ -1,7 +1,7 @@
 import React from 'react';
 import { Editor, Transforms, Element as SlateElement } from 'slate';
 import { useSlate, ReactEditor, useReadOnly } from 'slate-react';
-import { Minus, Columns } from 'lucide-react';
+import { LuMinus, LuColumns3 } from 'react-icons/lu';
 import { SrcrootPlugin } from '../types';
 import { ToolbarButton } from '../components/Toolbar/Button';
 import { DividerElement, ColumnGroupElement, ColumnElement } from '../types/slate.d';
@@ -34,13 +34,13 @@ const ToolbarComponent = () => {
                 onMouseDown={(e) => { e.preventDefault(); insertDivider(editor); }}
                 title="Divider"
             >
-                <Minus size={18} />
+                <LuMinus size={18} />
             </ToolbarButton>
             <ToolbarButton
                 onMouseDown={(e) => { e.preventDefault(); insertColumns(editor); }}
                 title="3 Columns"
             >
-                <Columns size={18} />
+                <LuColumns3 size={18} />
             </ToolbarButton>
         </>
     );

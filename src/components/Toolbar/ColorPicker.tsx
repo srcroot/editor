@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, Plus } from 'lucide-react';
+import { LuCheck, LuPlus } from 'react-icons/lu';
 import classNames from 'classnames';
 
 interface ColorPickerProps {
@@ -40,7 +40,7 @@ export const ColorPicker: React.FC<ColorPickerProps> = ({ color, onChange, onClo
                     <div className="w-6 h-6 rounded-full bg-amber-800 border border-slate-200" />
                     <div className="w-6 h-6 rounded-full bg-slate-600 border border-slate-200" />
                     <label className="w-6 h-6 rounded-full border border-slate-300 flex items-center justify-center cursor-pointer hover:bg-slate-50">
-                        <Plus size={12} className="text-slate-500" />
+                        <LuPlus size={12} className="text-slate-500" />
                         <input
                             type="color"
                             className="hidden"
@@ -73,7 +73,7 @@ export const ColorPicker: React.FC<ColorPickerProps> = ({ color, onChange, onClo
                         >
                             {color === c && (
                                 <span className="absolute inset-0 flex items-center justify-center">
-                                    <Check size={10} className={classNames(
+                                    <LuCheck size={10} className={classNames(
                                         "drop-shadow-sm",
                                         ['#ffffff', '#f3f4f6', '#fff2cc'].includes(c) ? "text-black" : "text-white"
                                     )} />

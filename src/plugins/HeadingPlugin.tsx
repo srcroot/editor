@@ -2,30 +2,30 @@ import React from 'react';
 import { useSlate } from 'slate-react';
 import { Editor, Transforms, Range as SlateRange, Element as SlateElement } from 'slate';
 import {
-    Heading1, Heading2, Heading3, Heading4, Heading5, Heading6,
-    Pilcrow, List, ListOrdered, CheckSquare, ListPlus, Quote, Code,
-    Type
-} from 'lucide-react';
+    LuHeading1, LuHeading2, LuHeading3, LuHeading4, LuHeading5, LuHeading6,
+    LuPilcrow, LuList, LuListOrdered, LuSquareCheck, LuListPlus, LuQuote, LuCode,
+    LuType
+} from 'react-icons/lu';
 import { SrcrootPlugin } from '../types';
 import { ToolbarSelect } from '../components/Toolbar/Select';
 import { toggleBlock, isBlockActive } from '../utils/blocks';
 import { insertToggleList } from './ListPlugin';
 
 const BLOCK_OPTIONS = [
-    { label: 'Text', value: 'paragraph', icon: Pilcrow },
-    { label: 'Heading 1', value: 'heading-one', icon: Heading1 },
-    { label: 'Heading 2', value: 'heading-two', icon: Heading2 },
-    { label: 'Heading 3', value: 'heading-three', icon: Heading3 },
-    { label: 'Heading 4', value: 'heading-four', icon: Heading4 },
-    { label: 'Heading 5', value: 'heading-five', icon: Heading5 },
-    { label: 'Heading 6', value: 'heading-six', icon: Heading6 },
-    { label: 'Bulleted list', value: 'bulleted-list', icon: List },
-    { label: 'Numbered list', value: 'numbered-list', icon: ListOrdered },
-    { label: 'To-do list', value: 'check-list-item', icon: CheckSquare },
-    { label: 'Toggle list', value: 'toggle-list', icon: ListPlus },
-    { label: 'Quote', value: 'quote', icon: Quote },
-    { label: 'Code', value: 'code', icon: Code },
-    { label: 'Code block', value: 'pre', icon: Code },
+    { label: 'Text', value: 'paragraph', icon: LuPilcrow },
+    { label: 'Heading 1', value: 'heading-one', icon: LuHeading1 },
+    { label: 'Heading 2', value: 'heading-two', icon: LuHeading2 },
+    { label: 'Heading 3', value: 'heading-three', icon: LuHeading3 },
+    { label: 'Heading 4', value: 'heading-four', icon: LuHeading4 },
+    { label: 'Heading 5', value: 'heading-five', icon: LuHeading5 },
+    { label: 'Heading 6', value: 'heading-six', icon: LuHeading6 },
+    { label: 'Bulleted list', value: 'bulleted-list', icon: LuList },
+    { label: 'Numbered list', value: 'numbered-list', icon: LuListOrdered },
+    { label: 'To-do list', value: 'check-list-item', icon: LuSquareCheck },
+    { label: 'Toggle list', value: 'toggle-list', icon: LuListPlus },
+    { label: 'Quote', value: 'quote', icon: LuQuote },
+    { label: 'Code', value: 'code', icon: LuCode },
+    { label: 'Code block', value: 'pre', icon: LuCode },
 ];
 
 const ToolbarComponent = () => {

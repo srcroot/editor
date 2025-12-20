@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import ReactDOM from 'react-dom';
-import { Image as ImageIcon, Film, X } from 'lucide-react';
+import { LuImage as ImageIcon, LuFilm, LuX } from 'react-icons/lu';
 
 interface MediaUrlModalProps {
     isOpen: boolean;
@@ -46,7 +46,7 @@ export const MediaUrlModal: React.FC<MediaUrlModalProps> = ({
         }
     };
 
-    const Icon = mode === 'image' ? ImageIcon : Film;
+    const Icon = mode === 'image' ? ImageIcon : LuFilm;
     const title = mode === 'image' ? 'Insert Image' : 'Embed Video';
 
     return ReactDOM.createPortal(

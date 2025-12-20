@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import ReactDOM from 'react-dom';
-import { ChevronDown, Check } from 'lucide-react';
+import { LuChevronDown, LuCheck } from 'react-icons/lu';
 import classNames from 'classnames';
 import { ToolbarButton } from './Button';
 
@@ -82,7 +82,7 @@ export const ToolbarSelect: React.FC<ToolbarSelectProps> = ({
                     {renderLabel ? renderLabel(selectedOption) : (selectedOption?.label || placeholder)}
                 </span>
                 {showArrow && (
-                    <ChevronDown
+                    <LuChevronDown
                         size={12}
                         className={classNames(
                             "text-slate-500 transition-colors",
@@ -123,7 +123,7 @@ export const ToolbarSelect: React.FC<ToolbarSelectProps> = ({
                             >
                                 {OptIcon && <OptIcon size={16} className={classNames(isSelected ? "text-indigo-600" : "text-slate-400")} />}
                                 <span className="flex-1 truncate">{opt.label}</span>
-                                {isSelected && <Check size={14} className="text-indigo-600" />}
+                                {isSelected && <LuCheck size={14} className="text-indigo-600" />}
                             </button>
                         );
                     })}

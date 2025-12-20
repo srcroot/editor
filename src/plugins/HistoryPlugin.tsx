@@ -1,6 +1,6 @@
 import React from 'react';
 import { useSlate } from 'slate-react';
-import { Undo2, Redo2 } from 'lucide-react';
+import { LuUndo2, LuRedo2 } from 'react-icons/lu';
 import { SrcrootPlugin } from '../types';
 import { ToolbarButton } from '../components/Toolbar/Button';
 
@@ -20,10 +20,10 @@ const ToolbarComponent = () => {
     return (
         <>
             <ToolbarButton onMouseDown={handleUndo} title="Undo (Ctrl+Z)">
-                <Undo2 size={18} />
+                <LuUndo2 size={18} />
             </ToolbarButton>
             <ToolbarButton onMouseDown={handleRedo} title="Redo (Ctrl+Y)">
-                <Redo2 size={18} />
+                <LuRedo2 size={18} />
             </ToolbarButton>
         </>
     );

@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import ReactDOM from 'react-dom';
 import { useSlate, ReactEditor } from 'slate-react';
-import { Download, Upload, FileJson, FileText, Image, FileType } from 'lucide-react';
+import { LuDownload, LuUpload, LuFileJson, LuFileText, LuImage, LuFileType } from 'react-icons/lu';
 import { SrcrootPlugin } from '../types';
 import { ToolbarButton } from '../components/Toolbar/Button';
 import { serializeHTML, serializeMarkdown, exportDocx, importDocx } from '../utils/serializer';
@@ -160,7 +160,7 @@ const ToolbarComponent = () => {
                     onMouseDown={(e) => { e.preventDefault(); setIsExportOpen(!isExportOpen); }}
                     title="Export As..."
                 >
-                    <Download size={18} />
+                    <LuDownload size={18} />
                 </ToolbarButton>
                 {isExportOpen && ReactDOM.createPortal(
                     <div
@@ -174,19 +174,19 @@ const ToolbarComponent = () => {
                     >
                         <div className="text-xs font-semibold text-slate-500 px-3 py-2 border-b border-slate-100 mb-1">Export As</div>
                         <button className="w-full text-left px-3 py-2 text-sm hover:bg-slate-50 flex items-center gap-2" onMouseDown={(e) => { e.preventDefault(); handleExportHTML(e); setIsExportOpen(false); }}>
-                            <FileText size={16} /> HTML
+                            <LuFileText size={16} /> HTML
                         </button>
                         <button className="w-full text-left px-3 py-2 text-sm hover:bg-slate-50 flex items-center gap-2" onMouseDown={(e) => { e.preventDefault(); handleExportMarkdown(e); setIsExportOpen(false); }}>
-                            <FileJson size={16} /> Markdown
+                            <LuFileJson size={16} /> Markdown
                         </button>
                         <button className="w-full text-left px-3 py-2 text-sm hover:bg-slate-50 flex items-center gap-2" onMouseDown={(e) => { e.preventDefault(); handleExportDocx(e); setIsExportOpen(false); }}>
-                            <FileType size={16} /> Word (DOCX)
+                            <LuFileType size={16} /> Word (DOCX)
                         </button>
                         <button className="w-full text-left px-3 py-2 text-sm hover:bg-slate-50 flex items-center gap-2" onMouseDown={(e) => { e.preventDefault(); handleExportPDF(); setIsExportOpen(false); }}>
-                            <FileText size={16} /> PDF
+                            <LuFileText size={16} /> PDF
                         </button>
                         <button className="w-full text-left px-3 py-2 text-sm hover:bg-slate-50 flex items-center gap-2" onMouseDown={(e) => { e.preventDefault(); handleExportImage(); setIsExportOpen(false); }}>
-                            <Image size={16} /> Image (PNG)
+                            <LuImage size={16} /> Image (PNG)
                         </button>
                     </div>,
                     document.body
@@ -198,7 +198,7 @@ const ToolbarComponent = () => {
                     onMouseDown={(e) => { e.preventDefault(); handleImportFile(e); }}
                     title="Import File"
                 >
-                    <Upload size={18} />
+                    <LuUpload size={18} />
                 </ToolbarButton>
             </div>
         </>
