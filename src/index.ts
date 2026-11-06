@@ -43,3 +43,9 @@ export * from './plugins/FontPlugin';
 export * from './plugins/MarkdownShortcutPlugin';
 export * from './plugins/MarkdownPastePlugin';
 export * from './plugins/CodePlugin';
+
+// Preset exports
+export * from './presets';
+
+// Hook exports
+export * from './hooks/useEditor';

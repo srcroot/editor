@@ -3,7 +3,11 @@ import escapeHtml from 'escape-html';
 import { jsx } from 'slate-hyperscript';
 
 // Serializer
-export const serializeHTML = (node: Descendant): string => {
+export const serializeHTML = (node: Descendant | Descendant[]): string => {
+    if (Array.isArray(node)) {
+        return node.map(n => serializeHTML(n)).join('');
+    }
+
     if (Text.isText(node)) {
         let string = escapeHtml(node.text);
         if (node.bold) string = `<strong>${string}</strong>`;

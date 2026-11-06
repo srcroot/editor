@@ -1,6 +1,10 @@
 import { Text, Descendant } from 'slate';
 
-export const serializeMarkdown = (node: Descendant): string => {
+export const serializeMarkdown = (node: Descendant | Descendant[]): string => {
+    if (Array.isArray(node)) {
+        return node.map(n => serializeMarkdown(n)).join('');
+    }
+
     if (Text.isText(node)) {
         let string = node.text;
         if (node.bold) string = `**${string}**`;

@@ -13,6 +13,8 @@ export interface SrcrootPlugin {
 }
 
 export interface SrcrootEditorProps {
+    /** Optional pre-created editor instance (e.g. from useEditor hook). */
+    editor?: any;
     value?: Descendant[];
     onChange?: (value: Descendant[]) => void;
     plugins?: SrcrootPlugin[];

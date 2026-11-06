@@ -1,6 +1,6 @@
 {
   "name": "@srcroot/editor",
-  "version": "0.0.6",
+  "version": "0.0.8",
   "description": "A comprehensive, batteries-included Rich Text Editor for React based on Slate.js",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
@@ -43,10 +43,10 @@
     "react-dnd-html5-backend": "^16.0.1",
     "react-dom": "^18.0.0 || ^19.0.0",
     "react-icons": "^5.5.0",
-    "slate": "^0.94.1",
-    "slate-history": "^0.93.0",
-    "slate-hyperscript": "^0.81.3",
-    "slate-react": "^0.98.3"
+    "slate": ">=0.94.0",
+    "slate-history": ">=0.93.0",
+    "slate-hyperscript": ">=0.81.0",
+    "slate-react": ">=0.98.0"
   },
   "dependencies": {
     "@types/escape-html": "^1.0.4",
@@ -63,6 +63,7 @@
   "devDependencies": {
     "@tailwindcss/cli": "^4.1.18",
     "@tailwindcss/postcss": "^4.1.18",
+    "@types/is-hotkey": "^0.1.10",
     "@types/node": "^20.19.27",
     "@types/react": "^18.3.27",
     "@types/react-dom": "^18.3.7",

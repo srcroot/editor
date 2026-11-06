@@ -21,6 +21,7 @@ const initialValue: Descendant[] = [
 ];
 
 export const SrcrootEditor: React.FC<SrcrootEditorProps> = ({
+    editor: externalEditor,
     value,
     onChange,
     plugins = [],
@@ -31,9 +32,12 @@ export const SrcrootEditor: React.FC<SrcrootEditorProps> = ({
     // Combine internal plugins with user plugins
     const allPlugins = useMemo(() => [CorePlugin, ...plugins], [plugins]);
 
-    const editor = useMemo(() => {
+    // Use externally provided editor or create one internally
+    const internalEditor = useMemo(() => {
         return composePlugins(withHistory(withReact(createEditor())), allPlugins);
     }, [allPlugins]);
+
+    const editor = externalEditor || internalEditor;
 
     // Handle uncontrolled state if value is not provided
     const [internalValue, setInternalValue] = useState<Descendant[]>(initialValue);
